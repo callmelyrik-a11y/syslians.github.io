@@ -20,7 +20,7 @@ notion_source: "https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923"
 
 Downloader는 추가 데이터를 공격자의 C&C 서버에서 추가 파일을 획득하는 역할을 하고, Dropper는 이미 자체 파일에 포함된 데이터 등을 로컬에 생성하는 역할을 한다. 이번 문서에서는 실습 시나리오의 공격자 역할 HTTP 서버를 **가상의 관찰 대상**으로 표현한다. Dropper는 본질적으로 네트워크가 필수적이지 않으며 두 샘플이 동일 공격 체인의 일부라는 증거는 없다.
 
-[분석 이미지 1 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#ea8a9cd3b6a042a7b1546824c1c64538)
+![분석 이미지 1](/assets/images/downloader-dropper/001.png)
 
 \[Downloader의 동작 분석결과 행위 도식화\]
 
@@ -112,11 +112,11 @@ Procmon, Process Explorer, SysAnalyzer, Wireshark, OllyDbg, LordPE
 
 악성 샘플의 실제 활성화·배포 대신 격리된 기존 분석 로그 또는 정상적인 모의 프로그램의 결과를 사용한다. Windows XP/7은 지원이 종료된 레거시 OS이므로 운영 네트워크와 분리한다.
 
-[분석 이미지 2 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#9a9b5842a93d4f57aae98cea639a16f4)
+![분석 이미지 2](/assets/images/downloader-dropper/002.png)
 
 \[sandbox vmware windowsXP\]
 
-[분석 이미지 3 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#65e90d5624f74bc3ab398fceaac493fe)
+![분석 이미지 3](/assets/images/downloader-dropper/003.png)
 
 \[sandbox vmware windows7\]
 
@@ -141,7 +141,7 @@ Procmon, Process Explorer, SysAnalyzer, Wireshark, OllyDbg, LordPE
 
 ## 2.1. 파일 정보 및 무결성
 
-[분석 이미지 4 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#a966fbe4d73742d28cb010ac1ec639f7)
+![분석 이미지 4](/assets/images/downloader-dropper/004.png)
 
 \[downloader hashcalc로 계산한 해시값\]
 
@@ -211,7 +211,7 @@ SHA512
 
 Exeinfo PE를 이용하여 Downloader 분석본의 실행 파일 형식, 개발 환경 및 패킹 여부를 확인하였다. 분석 결과,기존 캡처에는 UPX 패킹 판정이 기록되어 있으며, 원본과 패킹 비교본의 파일명은 추가 확인이 필요하다. **Microsoft Visual C++ 9.0 (Visual Studio 2008)** 계열의 개발 도구 단서가 있는 32비트 Windows Console 실행 파일임을 확인할 수 있다.
 
-[분석 이미지 5 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#6f451abf51d3423ebbd642bdf0d85597)
+![분석 이미지 5](/assets/images/downloader-dropper/005.png)
 
 \[exeinfo로 확인한 downloader.exe의 메타 정보\]
 
@@ -266,7 +266,7 @@ upx로 패킹
 
 ### 2.2.2. PEview — 패킹 비교본의 PE Signature
 
-[분석 이미지 6 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#2ca157c19b924e4abc0feef62860d7c7)
+![분석 이미지 6](/assets/images/downloader-dropper/006.png)
 
 \[peviewer로 downloader-.exe Singature확인\]
 
@@ -284,7 +284,7 @@ PE Signature는 `50 45 00 00`이며, 리틀 엔디언 DWORD 값은 `0x00004550`�
 
 ### 2.2.3. PEview — IMAGE\_FILE\_HEADER
 
-[분석 이미지 7 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#1e2d479dbce947c2991e67c5cb817796)
+![분석 이미지 7](/assets/images/downloader-dropper/007.png)
 
 \[downloader-.exe파일의 PE 구조\]
 
@@ -314,7 +314,7 @@ Pointer to Symbol Table과 Number of Symbols는 모두 `0x00000000`으로, COFF 
 
 원본 PE 파일은 `.text`, `.rdata`, `.data`, `.rsrc` 총 4개의 섹션으로 구성되나, 패킹을 하게되면 `UPX0`, `UPX1`, `.rsrc` 총 3개의 섹션으로 재구성된다. 이에 따라 **IMAGE\_FILE\_HEADER**의 **Number of Sections** 값도 `0x0004`에서 `0x0003` 인것을 확인할 수 있다.
 
-[분석 이미지 8 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#a75a54e8102347418a4c603c1f9fd7b5)
+![분석 이미지 8](/assets/images/downloader-dropper/008.png)
 
 \[원본 PE 구조와 UPX 패팅 PE 구조\]
 
@@ -328,21 +328,21 @@ UPX 계열의 일반적인 구조에서 UPX0는 실행 시 원본 코드와 데�
 
 패킹된 상태에서는 원본 실행 코드와 데이터가 압축되어 있어 문자열, **DLL **및 **API **정보, 함수 호출 관계, 프로그램의 제어 흐름 등을 정확하게 파악하기 어렵다. 또한 Entry Point가 원본 프로그램의 진입점이 아닌 **압축 해제 Stub**을 가리키므로 정적 분석에 제한이 발생한다.
 
-[분석 이미지 9 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#ff64cbc73c6c462dbb12cc7c855e85b7)
+![분석 이미지 9](/assets/images/downloader-dropper/009.png)
 
 \[downloader-.exe 파일의  kernel32.DLL\]
 
-[분석 이미지 10 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#f841764a28714e0e8d635e82abe394d2)
+![분석 이미지 10](/assets/images/downloader-dropper/010.png)
 
 \[downloader-.exe 파일의  MSVCR90.DLL\]
 
-[분석 이미지 11 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#0237ca2caf9347ceb8719a94fd17854d)
+![분석 이미지 11](/assets/images/downloader-dropper/011.png)
 
 \[downloader-.exe 파일의  URLMON.DLL\]
 
 패킹된 비교본에서는 원본 Import와 코드 가시성이 달라질 수 있다. 기존 비교 캡처를 아래에 보존한다.
 
-[분석 이미지 12 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#16dc77fc918944589df67825965f5058)
+![분석 이미지 12](/assets/images/downloader-dropper/012.png)
 
 \[downloader-.exe 실행 파일 언패킹\]
 
@@ -350,9 +350,9 @@ UPX 계열의 일반적인 구조에서 UPX0는 실행 시 원본 코드와 데�
 
 PEview를 이용하여 `downloader.exe`의 `.rdata` 섹션에 위치한 Import Address Table(IAT)을 분석한다.
 
-[분석 이미지 13 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#d16a046ab695482989841e4f583bad39)
+![분석 이미지 13](/assets/images/downloader-dropper/013.png)
 
-[분석 이미지 14 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#797c4f2c7c254532be9ff3cf9fefbb2d)
+![분석 이미지 14](/assets/images/downloader-dropper/014.png)
 
 \[downloader.exe 실행 파일의 SECTION .rdata.IMPORT Address Table\]
 
@@ -383,9 +383,9 @@ VA는 IAT 엔트리의 예상 배치 주소이며 API 본체의 시작 주소가
 
 downloader.exe 파일을 `strings`를이용하여 `downloader.exe` 내부에 존재하는 문자열을 추출한 결과, DLL 모듈명, URL 주소 및 로컬 실행 파일 경로가 확인되었다
 
-[분석 이미지 15 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#7ffd4e1f1352410b80402bf328ed55d3)
+![분석 이미지 15](/assets/images/downloader-dropper/015.png)
 
-[분석 이미지 16 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#381b59e09232466daabadc61bce88aec)
+![분석 이미지 16](/assets/images/downloader-dropper/016.png)
 
 \[출력 재지정으로 확인한 downloader.exe실행파일의 문자열\]
 
@@ -412,11 +412,11 @@ IDA를 이용하여 `downloader.exe`의 `main()` 함수 내부 어셈블리 코�
 
 기초 정적 분석에서는 IAT 및 Strings를 통해 예상 행위를 파악하였다면, 이번 고급 정적 분석에서는 **실제 코드에 존재하는 API 호출 순서와 전달 인자**를 확인할 수 있다.
 
-[분석 이미지 17 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#2651d4567b2042a9a5b8cfa03642a2e1)
+![분석 이미지 17](/assets/images/downloader-dropper/017.png)
 
 \[IDA로 확인한 downloader.exe의 main함수\]
 
-[분석 이미지 18 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#8a3aed65a937452a86285c1a84509ae5)
+![분석 이미지 18](/assets/images/downloader-dropper/018.png)
 
 \[IDA로 확인한 downloader.exe의 main함수와 api 함수들의 주소\]
 
@@ -432,7 +432,7 @@ IDA를 이용하여 downloader.exe의 main 함수 내부 어셈블리 코드를 
 
 ### 2.3.1. PeStudio 정적 결과 검토
 
-[분석 이미지 19 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#905c1c371d884746bc2ebd169b57f614)
+![분석 이미지 19](/assets/images/downloader-dropper/019.png)
 
 \[pestudio로 downloader.exe실행파일의 문자열 정보\]
 
@@ -440,13 +440,13 @@ IDA를 이용하여 downloader.exe의 main 함수 내부 어셈블리 코드를 
 
 \[pestudio로 downloader.exe실행파일의 함수 정보\]
 
-[분석 이미지 20 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#14a00ea4f49a4dba848ce0394788572d)
+![분석 이미지 20](/assets/images/downloader-dropper/020.png)
 
 <p />
 
 \[pestudio로 downloader.exe실행파일의 DLL 정보\]
 
-[분석 이미지 21 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#fb6f15d1dbcb4317a6dce8bbb6210d3c)
+![분석 이미지 21](/assets/images/downloader-dropper/021.png)
 
 <p />
 
@@ -460,23 +460,23 @@ PeStudio의 헤더, Imports, Strings, Indicators, Sections 결과를 앞선 PEst
 
 dowonloader를 실행 후 sysanalyzer를 통해 동적 로드 정보를 확인한다.
 
-[분석 이미지 22 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#07088537060d4a839243800df6e4b053)
+![분석 이미지 22](/assets/images/downloader-dropper/022.png)
 
 \[downloader 실행 결과\]
 
 <p />
 
-[분석 이미지 23 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#5301cebdb9b64725a2b6e4c2457c6ba3)
+![분석 이미지 23](/assets/images/downloader-dropper/023.png)
 
 \[sysanalyzer api.log 로그1\]
 
-[분석 이미지 24 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#32a96bc1fcf64a7a94e67f228682046f)
+![분석 이미지 24](/assets/images/downloader-dropper/024.png)
 
 \[sysanalyzer api.log 로그2\]
 
 <p />
 
-[분석 이미지 25 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#532c11c779464068951aaf0e2c0a80b0)
+![분석 이미지 25](/assets/images/downloader-dropper/025.png)
 
 \[sysanalyzer http.log 로그2\]
 
@@ -484,7 +484,7 @@ dowonloader를 실행 후 sysanalyzer를 통해 동적 로드 정보를 확인�
 
 C:\\Program Files 경로에 test.exe라는 파일을 만들고 수정한것을 확인할 수 있다.
 
-[분석 이미지 26 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#97cce76f135a46b4bb7c87a555368ed3)
+![분석 이미지 26](/assets/images/downloader-dropper/026.png)
 
 \[sysanalyzer dirwatch 로그\]
 
@@ -498,13 +498,13 @@ HttpOpenRequestW의 인자에서 GET 메서드와 /updater.exe 요청 경로가 
 
 <p />
 
-[분석 이미지 27 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#5ae3e691450442ea92926a7b0edcecef)
+![분석 이미지 27](/assets/images/downloader-dropper/027.png)
 
 \[C:\\ProgramFiles 경로에서 test.exe 파일 확인 \]
 
 <p />
 
-[분석 이미지 28 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#6f13cd29b05a456dacebd9ec89c9af27)
+![분석 이미지 28](/assets/images/downloader-dropper/028.png)
 
 \[test.exe 파일의 내용 확인\]
 
@@ -526,11 +526,11 @@ HttpOpenRequestW의 인자에서 GET 메서드와 /updater.exe 요청 경로가 
 Downloader 메모리 배치도 
 </h3>
 
-[분석 이미지 29 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#a8503858956945f7906e7a593af9dd8c)
+![분석 이미지 29](/assets/images/downloader-dropper/029.png)
 
 OllyDbg를 이용하여 `downloader.exe`의 초기 실행 지점(Entry Point)과 CPU 레지스터, 스택 및 메모리 상태를 확인한다. 
 
-[분석 이미지 30 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#792611d9b10148e2afeb89a4c56f52e8)
+![분석 이미지 30](/assets/images/downloader-dropper/030.png)
 
 \[Ollydbg로 downloade.exe의 address entry point(004012B7)\]
 
@@ -566,7 +566,7 @@ OllyDbg를 이용하여 Downloader의 초기 실행 지점 및 CPU 레지스터 
 
 앞서 IDA에서 확인했던 main 함수의 주소인 00401800에 break point를 걸어서 main함수의 진입점을 확인한다.
 
-[분석 이미지 31 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#5e77d53819ca460c99a9ce6cd73fa772)
+![분석 이미지 31](/assets/images/downloader-dropper/031.png)
 
 \[Ollydbg에서 main 함수 호출지점(401800) 확인\]
 
@@ -574,7 +574,7 @@ OllyDbg를 이용하여 Downloader의 초기 실행 지점 및 CPU 레지스터 
 
 00401809 주소에서 eax를 확인하여 urlmon.dll의 주소(1A400000)를 반환받은것을 확인한다.
 
-[분석 이미지 32 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#e1a7feccfc7f4b6f9b16b810b7d20fc2)
+![분석 이미지 32](/assets/images/downloader-dropper/032.png)
 
 \[Ollydbg에서 urlmon.dll의 반환 값 확인\]
 
@@ -582,7 +582,7 @@ OllyDbg를 이용하여 Downloader의 초기 실행 지점 및 CPU 레지스터 
 
 00401804 주소에서 urlmon.dll을 인자값으로 push하고, LoadLibraryW 함수를 호출한다. 
 
-[분석 이미지 33 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#b9142bde19344e0285d213e6784a8474)
+![분석 이미지 33](/assets/images/downloader-dropper/033.png)
 
 \[Ollydbg에서 LoadLibraryW 함수 호출지점 확인\]
 
@@ -596,7 +596,7 @@ OllyDbg를 이용하여 Downloader의 초기 실행 지점 및 CPU 레지스터 
 
 <p />
 
-[분석 이미지 34 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#22b6c68df32249f18372217aa3c1c200)
+![분석 이미지 34](/assets/images/downloader-dropper/034.png)
 
 \[Ollydbg에서 LoadLibraryw의 인자값들을 스택이 push 하는것을 확인\]
 
@@ -604,7 +604,7 @@ OllyDbg를 이용하여 Downloader의 초기 실행 지점 및 CPU 레지스터 
 
 이후 다음 명령어 CALL에서 urlmon.URLDownloadTofilew를 호출하고 eax에서 0을 반환받은것을 확인한다. 이는 정상적으로 다운로드가 되었다는 의미이다. 단, `S_OK`가 반환되더라도 실제 파일 생성에 실패할 수 있으므로 파일 시스템 관찰 결과와 교차 검증해야 한다.
 
-[분석 이미지 35 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#215e4009467f4cdd89261a7b92829a6d)
+![분석 이미지 35](/assets/images/downloader-dropper/035.png)
 
  \[URLDownloadTofilew의 반환값 확인(0이면 다운로드 시작 성공)\]
 
@@ -624,7 +624,7 @@ OllyDbg를 이용하여 Downloader의 초기 실행 지점 및 CPU 레지스터 
 
 <p />
 
-[분석 이미지 36 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#2ab9d1319f1c4b80b533abe69ef36b15)
+![분석 이미지 36](/assets/images/downloader-dropper/036.png)
 
  \[URLDownloadTofilew의 실행 결과 확인\]
 
@@ -632,7 +632,7 @@ OllyDbg를 이용하여 Downloader의 초기 실행 지점 및 CPU 레지스터 
 
  WinExec의 인자값인 실행경로를 인자값을 스택에 push 한다. 
 
-[분석 이미지 37 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#3f243d0551974ddb9184ba095297349c)
+![분석 이미지 37](/assets/images/downloader-dropper/037.png)
 
 \[URLDownloadTofilew의 실행 결과 확인\]
 
@@ -640,7 +640,7 @@ OllyDbg를 이용하여 Downloader의 초기 실행 지점 및 CPU 레지스터 
 
 이후 WinExec(”C:\\Program Files\\test.exe”)가 호출되면 경로에있는 test.exe 실행파일이 실행된다. EAX의 값이 `00000021`이라면, **16진수 **`0x21`**, 즉 10진수 33이므로 프로그램 실행 요청이 성공했다는 의미이다.**`WinExec`는 반환값이 **10진수 31을 초과하면 성공**으로 판단한다.
 
-[분석 이미지 38 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#a0bd38edf18e4228a21535fb87ba452e)
+![분석 이미지 38](/assets/images/downloader-dropper/038.png)
 
 \[ WinExec(”C:\\Program Files\\test.exe”) 의 실행 결과\]
 
@@ -899,7 +899,7 @@ IDA의 main 함수와 동적 분석에서 실제 호출이 확인된 핵심 함�
 
 **주요 행위 흐름**
 
-[분석 이미지 39 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#ea8a9cd3b6a042a7b1546824c1c64538)
+![분석 이미지 39](/assets/images/downloader-dropper/039.png)
 
 ## **침해지표 (IOC)**
 
@@ -927,13 +927,13 @@ IDA의 main 함수와 동적 분석에서 실제 호출이 확인된 핵심 함�
 
 리소스 영역의 내장 실행 파일 추출후 임시 경로에서 실행
 
-[분석 이미지 40 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#acdeed0383fd4c0c85d2df2d9ec113a2)
+![분석 이미지 40](/assets/images/downloader-dropper/040.png)
 
 \[Dropper.exe의 내부 PE 페이로드 추출 및 임시 경로 실행 구조\]
 
 ## 3.1. 파일 정보 및 무결성
 
-[분석 이미지 41 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#a4769616fd34431b9e0b36e0292efb95)
+![분석 이미지 41](/assets/images/downloader-dropper/041.png)
 
 \[dropper hashcalc로 계산한 해시값\]
 
@@ -1001,7 +1001,7 @@ SHA512
 
 ### 3.2.1. Exeinfo PE — 제작 환경과 패킹 여부
 
-[분석 이미지 42 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#c7dfd1440d9743c1b1290554d2d96a46)
+![분석 이미지 42](/assets/images/downloader-dropper/042.png)
 
 \[exeinfo로 확인한 dropper.exe의 메타 정보\]
 
@@ -1058,7 +1058,7 @@ Exeinfo PE를 이용하여 dropper 분석본의 실행 파일 형식, 개발 환
 
 ### 3.2.2. PEview — 패킹된 dropper.exe의 PE Signature
 
-[분석 이미지 43 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#30c4fe59a5af40fea34bb7d8953c9de7)
+![분석 이미지 43](/assets/images/downloader-dropper/043.png)
 
 \[peviewer로 dropper-.exe Singature\]
 
@@ -1079,7 +1079,7 @@ Exeinfo PE를 이용하여 dropper 분석본의 실행 파일 형식, 개발 환
 
 ### 3.2.3. PEview — IMAGE\_FILE\_HEADER
 
-[분석 이미지 44 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#cbffb6e9461e4aa0983922dd1c20ba81)
+![분석 이미지 44](/assets/images/downloader-dropper/044.png)
 
 \[dropper-.exe파일의 IMAGE\_FILE\_HEADER \]
 
@@ -1101,19 +1101,19 @@ TimeDateStamp는 2019년 7월 19일 06:11:46(UTC)로 기록되어 있으며, Opt
 
 downloader와 마찬가지로 패킹된 상태에서는 원본 실행 코드와 데이터가 압축되어 있어 문자열, **DLL** 및 **API** 정보, 함수 호출 관계, 프로그램의 제어 흐름 등을 정확하게 파악하기 어렵기 때문에 언패킹 과정이 필요하다.
 
-[분석 이미지 45 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#d7177076aebf4863b0c0ca7051620535)
+![분석 이미지 45](/assets/images/downloader-dropper/045.png)
 
 \[dropper-.exe 파일의  kernel32.DLL\]
 
 <p />
 
-[분석 이미지 46 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#c3e62d714a2e4181bccea802e39802d2)
+![분석 이미지 46](/assets/images/downloader-dropper/046.png)
 
 \[dropper-.exe 파일의  MSVCR90.DLL\]
 
 <p />
 
-[분석 이미지 47 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#bf2922c7b3a745c3828a844d2a8ad84d)
+![분석 이미지 47](/assets/images/downloader-dropper/047.png)
 
 \[dropper-.exe 파일의  URLMON.DLL\]
 
@@ -1121,17 +1121,17 @@ downloader와 마찬가지로 패킹된 상태에서는 원본 실행 코드와 
 
 ### upx 언패킹
 
-[분석 이미지 48 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#774299c32a214a34ae5da8ff2be1d6a4)
+![분석 이미지 48](/assets/images/downloader-dropper/048.png)
 
 \[dropper-.exe 실행 파일 언패킹\]
 
 ### 3.2.6. IAT 분석
 
-[분석 이미지 49 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#52ad01a04f734b56912bc1aa90e2e43e)
+![분석 이미지 49](/assets/images/downloader-dropper/049.png)
 
 \[PEview에서 확인한 Dropper의 Import Address Table 화면\]
 
-[분석 이미지 50 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#3e5d30c7213c4e67b6746767c90023f4)
+![분석 이미지 50](/assets/images/downloader-dropper/050.png)
 
 \[dropper.exe 실행 파일의 SECTION .rdata.IMPORT Address Table\]
 
@@ -1174,15 +1174,15 @@ downloader와 마찬가지로 패킹된 상태에서는 원본 실행 코드와 
 
 ### 3.2.7. Strings 및 PeStudio
 
-[분석 이미지 51 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#0e9d971a28744812ac1ba10bbe8bc6a8)
+![분석 이미지 51](/assets/images/downloader-dropper/051.png)
 
 \[Strings 도구로 추출한 dropper.exe 내부 문자열\]
 
-[분석 이미지 52 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#0ff6f480939f4d258ee08ea0b476b69f)
+![분석 이미지 52](/assets/images/downloader-dropper/052.png)
 
 \[출력 재지정으로 확인한 dropper.exe실행파일의 문자열\]
 
-[분석 이미지 53 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#849cc97816e140e48adadb53e3857666)
+![분석 이미지 53](/assets/images/downloader-dropper/053.png)
 
 \[pestudio로 dropper.exe실행파일의 문자열 분석\]
 
@@ -1236,11 +1236,11 @@ PEview를 이용하여 dropper.exe의 `.rsrc` 섹션을 분석한 결과, 리소
 
 다만 내부 PE의 전체 구조 및 Import 정보, 실제 파일 생성 경로와 실행 여부는 추가 분석을 통해 검증한다.
 
-[분석 이미지 54 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#edf1286b09e8401c9983240335d4af19)
+![분석 이미지 54](/assets/images/downloader-dropper/054.png)
 
 \[PEview에서 확인한 .rsrc 영역의 BIN 리소스 구조\]
 
-[분석 이미지 55 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#ad39fcfb323e41d785a8a65bab63df33)
+![분석 이미지 55](/assets/images/downloader-dropper/055.png)
 
 \[BIN 리소스 내부에 포함된 중첩 PE 헤더 확인\]
 
@@ -1270,11 +1270,11 @@ dropper.exe
 
 Dropper로 의심되는 .rsrc의 PE 파일을 a.exe 파일로 추출한다. 
 
-[분석 이미지 56 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#47b378b1465049c7b5b519e0180aae37)
+![분석 이미지 56](/assets/images/downloader-dropper/056.png)
 
 \[BIN 리소스에서 내부 PE 파일을 a.exe로 추출하는 화면\]
 
-[분석 이미지 57 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#8592b27ab92944a2882e29677f27ef56)
+![분석 이미지 57](/assets/images/downloader-dropper/057.png)
 
 \[추출된 a.exe 파일 확인\]
 
@@ -1282,13 +1282,13 @@ Dropper로 의심되는 .rsrc의 PE 파일을 a.exe 파일로 추출한다.
 
 a.exe를 실행하면 메모장이 실행되는것을 확인한다.
 
-[분석 이미지 58 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#a9fb4759c31148eabc5ae0b2b4efcf1a)
+![분석 이미지 58](/assets/images/downloader-dropper/058.png)
 
 \[추출한 a.exe 실행 후 메모장 실행 결과\]
 
 ### Dropper PE 파일 구조
 
-[분석 이미지 59 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#36b410a4e70b409e9094a5cc5ee24d00)
+![분석 이미지 59](/assets/images/downloader-dropper/059.png)
 
 \[내부에 포함된 PE 파일의 구조 확인\]
 
@@ -1302,7 +1302,7 @@ SysAnalyzer를 이용한 동적 분석 결과, 사용자 임시 디렉터리에 
 
 <p />
 
-[분석 이미지 60 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#f622dff5ea9646a9acc1cf6a5e18878f)
+![분석 이미지 60](/assets/images/downloader-dropper/060.png)
 
 \[SysAnalyzer를 이용한 dropper.exe 동적 분석 결과\]
 
@@ -1310,7 +1310,7 @@ SysAnalyzer를 이용한 동적 분석 결과, 사용자 임시 디렉터리에 
 
 dropper.exe가 실행되면 메모장이 실행된다.
 
-[분석 이미지 61 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#f954d5cb40a14dc5a18ce05db93e4361)
+![분석 이미지 61](/assets/images/downloader-dropper/061.png)
 
 \[dropper.exe 실행 후 메모장 프로세스 실행 화면\]
 
@@ -1318,11 +1318,11 @@ dropper.exe가 실행되면 메모장이 실행된다.
 
 ReportViewer의 api.log를 확인하면 아래와 같이 사용자 프로필 하위 C:\\`Local S~\Temp\notepad.exe ` 를 CreateProcessInterenalW로 실행한다. 
 
-[분석 이미지 62 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#56ba90fabbd5488d899857757eec4990)
+![분석 이미지 62](/assets/images/downloader-dropper/062.png)
 
 \[SysAnalyzer ReportViewer의 CreateProcessInternalW 호출 기록\]
 
-[분석 이미지 63 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#9b510e103203411aac3c1b69f21b6728)
+![분석 이미지 63](/assets/images/downloader-dropper/063.png)
 
 \[임시 경로의 notepad.exe 실행 관련 API 로그\]
 
@@ -1330,7 +1330,7 @@ dirwatch.log를 통해 C:\\`Local S~\Temp\notepad.exe ` 를 실행하였기 때�
 
 C:\\`Local S~\Temp\` 하위 경로에서 notepad.exe가 생성되었는지 확인한다.
 
-[분석 이미지 64 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#3bd1de3da44d4f41ab55a05b1f429572)
+![분석 이미지 64](/assets/images/downloader-dropper/064.png)
 
 \[dirwatch.log에서 임시 디렉터리 변경 사항 확인\]
 
@@ -1348,13 +1348,13 @@ DLL Injection, WriteProcessMemory, CreateRemoteThread 및 API Hooking 관련 로
 
 <p />
 
-[분석 이미지 65 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#643279647fa9445b827795edd05150e6)
+![분석 이미지 65](/assets/images/downloader-dropper/065.png)
 
 \[SysAnalyzer API 모니터링 로그\]
 
 <p />
 
-[분석 이미지 66 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#d808c5a4d2cc4edc82fe3e6ba6bf6bcd)
+![분석 이미지 66](/assets/images/downloader-dropper/066.png)
 
 \[SysAnalyzer의 API 계측 및 프로세스 모니터링 로그\]
 
@@ -1362,7 +1362,7 @@ DLL Injection, WriteProcessMemory, CreateRemoteThread 및 API Hooking 관련 로
 
 앞전에 dropper에서 추출한 a.exe 파일과 temp 디렉토리를 hashcalc로 대조해보면 같은파일이라는 것을 확인할 수 있다.
 
-[분석 이미지 67 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#eba2338344ed4b8b814473a62d638f08)
+![분석 이미지 67](/assets/images/downloader-dropper/067.png)
 
 \[추출한 a.exe와 임시 디렉터리 notepad.exe의 HashCalc 해시 비교\]
 
@@ -1386,15 +1386,15 @@ IDA Pro를 이용한 WinMain 함수 분석 결과, 현재 실행 모듈의 핸�
 
 **임시 디렉터리 경로 확인, 파일명 구성, **`.rsrc`** 내부 리소스 검색 및 로드 관련 코드가 확인되었다는 점이 핵심이다.** 앞서 IAT에서만 확인했던 리소스 관련 API가 실제 프로그램 코드에서 참조되고 있음을 확인할 수 있다.
 
-[분석 이미지 68 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#325d1c79968343d29bf4247abee8a69d)
+![분석 이미지 68](/assets/images/downloader-dropper/068.png)
 
 \[IDA에서 확인한 sub\_401860 내부 함수 코드\]
 
-[분석 이미지 69 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#50fd51830d7d48189ab9b7d6b79702c2)
+![분석 이미지 69](/assets/images/downloader-dropper/069.png)
 
 \[IDA에서 확인한 WinMain과 sub\_401860 호출 관계\]
 
-[분석 이미지 70 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#e24e8d323a864ffab33e2d024511dabf)
+![분석 이미지 70](/assets/images/downloader-dropper/070.png)
 
 \[WinMain에서 내부 Dropper 함수로 진입하는 코드\]
 
@@ -1436,7 +1436,7 @@ hResData == 0 또는 크기 == 0 검사
 
 실패시 0, 성공시 0이 아닌 값을 반환한다. 현재는 성공이므로 0이 아닌값을 반환하고, jz는 0일때 분기하므로 분기하지 않고 다음 명령어를 실행한다.
 
-[분석 이미지 71 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#defc67cdf9db448883abdecc311d15ad)
+![분석 이미지 71](/assets/images/downloader-dropper/071.png)
 
 \[OllyDbg에서 리소스 로드 결과 및 분기 조건 확인\]
 
@@ -1494,11 +1494,11 @@ IDA에 나타난 PUSH 순서는 역순이므로 실제 인자는 다음과 같�
 
 <p />
 
-[분석 이미지 72 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#e8e30a39a53a44b88177256d1040c513)
+![분석 이미지 72](/assets/images/downloader-dropper/072.png)
 
 \[LockResource 반환 포인터와 리소스 데이터 접근 코드\]
 
-[분석 이미지 73 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#f9e5420d42a94485a59d06f8aeaf52a5)
+![분석 이미지 73](/assets/images/downloader-dropper/073.png)
 
 \[CreateFileW 호출 전후의 파일 생성 관련 코드\]
 
@@ -1536,7 +1536,7 @@ BOOL WINAPI CloseHandle(
 
 <p />
 
-[분석 이미지 74 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#ebea7cefa2694c17999b14099a9e2362)
+![분석 이미지 74](/assets/images/downloader-dropper/074.png)
 
 \[WriteFile 및 파일 핸들 정리 관련 코드\]
 
@@ -1584,7 +1584,7 @@ BOOL WINAPI CreateProcessW(
 
 401A40 주소에서 401A56주소로 점프 후 스택을 정리하고 메인함수로 복귀한다
 
-[분석 이미지 75 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#490062b6e3654c948eea6c15832b66c0)
+![분석 이미지 75](/assets/images/downloader-dropper/075.png)
 
 \[CreateProcessW 호출 이후 함수 복귀 흐름\]
 
@@ -1592,7 +1592,7 @@ BOOL WINAPI CreateProcessW(
 
 ### 실행흐름 요약
 
-[분석 이미지 76 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#7ac8a5b9526c41178d39b811c27ae780)
+![분석 이미지 76](/assets/images/downloader-dropper/076.png)
 
 \[IDA에서 확인한 Dropper 실행 흐름 요약\]
 
@@ -1612,7 +1612,7 @@ dropper.exe를 Ollydbg로 오픈하여 고급 동적 분석을 진행한다.
 
 - 401A7B 주소에서 F7을 눌러 dropper 관련 코드 영역 주소인 00401860으로 이동한다.
 
-[분석 이미지 77 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#27928f48174b4b348e292ae99b9bf119)
+![분석 이미지 77](/assets/images/downloader-dropper/077.png)
 
 \[OllyDbg에서 WinMain 진입점에 브레이크포인트 설정\]
 
@@ -1622,7 +1622,7 @@ dropper 코드 행위 분석 (00401860)
 
 - 004018AD에서 GetTempPathW 함수를 사용하여 temp 디렉토리를 찾는다.
 
-[분석 이미지 78 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#26eee6fb72fe42d4bd7ccfdf216286bd)
+![분석 이미지 78](/assets/images/downloader-dropper/078.png)
 
 \[GetTempPathW 호출 지점 확인\]
 
@@ -1637,7 +1637,7 @@ DWORD GetTempPathW(
 );
 ```
 
-[분석 이미지 79 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#2ff696a0fb11479798cce3c4151afd3e)
+![분석 이미지 79](/assets/images/downloader-dropper/079.png)
 
 \[GetTempPathW 호출 전 스택의 버퍼 인자 확인\]
 
@@ -1651,7 +1651,7 @@ DWORD GetTempPathW(
 - 널 종료 문자: 2바이트
 - 총 필요 공간: 62바이트 (`0x3E`)
 
-[분석 이미지 80 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#4712ed79b9f54a86a62d4674e46e7d47)
+![분석 이미지 80](/assets/images/downloader-dropper/080.png)
 
 \[GetTempPathW 반환값 0x1E 확인\]
 
@@ -1661,7 +1661,7 @@ DWORD GetTempPathW(
 
 0012F8E8이 버퍼의 시작 주소이니 3E를 더하면 0012 F926이니 인덱스 -1 주소인 0012 F925가 버퍼의 끝 경계이다. 즉, 0012F8E8 \~ 0012F925가 임시 경로를 저장하는 메모리 주소의 범위이다. 
 
-[분석 이미지 81 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#ccb2dfaa57f44e069c256399849604c2)
+![분석 이미지 81](/assets/images/downloader-dropper/081.png)
 
 \[임시 경로 버퍼의 메모리 범위 확인\]
 
@@ -1671,7 +1671,7 @@ DWORD GetTempPathW(
 
 이후 Memory 주소창에서 Buffer의 시작 주소인 0012F8E8 주소에서 경로 문자열과 버퍼 크기를 확인한다..
 
-[분석 이미지 82 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#ca6de3e5fe1c42a7a847019059b06a64)
+![분석 이미지 82](/assets/images/downloader-dropper/082.png)
 
 \[메모리 덤프에서 임시 디렉터리 경로 확인\]
 
@@ -1679,7 +1679,7 @@ DWORD GetTempPathW(
 
 004018C0 주소에서 wprintfW를 실행하기전에 인자값들 확인한다.
 
-[분석 이미지 83 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#fb9fa9311ee84474968e560ff76346cd)
+![분석 이미지 83](/assets/images/downloader-dropper/083.png)
 
 \[wsprintfW 호출 전 스택 인자 확인\]
 
@@ -1687,7 +1687,7 @@ DWORD GetTempPathW(
 
 04018C0 주소에서 wprintfW 함수를 이용하여 하나의 문자열로 결합하여 버퍼에 저장한다.
 
-[분석 이미지 84 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#483a8900f6444360859bbbf3ffaa975c)
+![분석 이미지 84](/assets/images/downloader-dropper/084.png)
 
 \[wsprintfW 실행 후 경로 문자열 구성 확인\]
 
@@ -1695,7 +1695,7 @@ DWORD GetTempPathW(
 
 해당 함수를 실행하기전에 스택에서 인자값들을 확인한다.
 
-[분석 이미지 85 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#804864675d744f98898e7f9b899d70aa)
+![분석 이미지 85](/assets/images/downloader-dropper/085.png)
 
 \[경로 문자열 결합에 사용되는 스택 인자 확인\]
 
@@ -1703,7 +1703,7 @@ DWORD GetTempPathW(
 
 메모리 창에서 0012FB00주소를 검색해 경로문자열이 들어갔는지 확인한다.
 
-[분석 이미지 86 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#510019835fdb45c7b4140b8f5a48fed9)
+![분석 이미지 86](/assets/images/downloader-dropper/086.png)
 
 \[메모리 주소 0012FB00에서 완성된 실행 경로 확인\]
 
@@ -1711,13 +1711,13 @@ DWORD GetTempPathW(
 
 004018D6 주소에서 FindResourceW를 활용해 리소스 영역에서 BIN(0x65)를 검색한다
 
-[분석 이미지 87 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#b8703270e21c4de987b38f7d10fc31fd)
+![분석 이미지 87](/assets/images/downloader-dropper/087.png)
 
 \[FindResourceW 호출 지점과 BIN 리소스 검색 코드\]
 
 해당 함수를 실행하기 앞서 인자값들이 스택에 push 되었는지 확인한다. 
 
-[분석 이미지 88 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#a3e051e24d0f4c2d8a1cacd7f7195d96)
+![분석 이미지 88](/assets/images/downloader-dropper/088.png)
 
 \[FindResourceW 호출 전 스택 인자 확인\]
 
@@ -1725,7 +1725,7 @@ DWORD GetTempPathW(
 
 FindResourceW의 반환값이 저장된 eax를 확인한다. 리턴값은 BIN의 RVA 주소 정보이다.
 
-[분석 이미지 89 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#da361b4447f646999b9a9e3708a370fa)
+![분석 이미지 89](/assets/images/downloader-dropper/089.png)
 
 \[FindResourceW 반환값 HRSRC 확인\]
 
@@ -1741,7 +1741,7 @@ FindResourceW의 반환값이 저장된 eax를 확인한다. 리턴값은 BIN의
 
 dropper.exe를 peviewer로 열어 확인한 후 .rsrc 섹션의 IMAGE\_RESOURCE\_DATA\_ENTRY 를 확인하여 VA를 확인한다. 동적분석 결과와 같은것을 확인할 수 있다.
 
-[분석 이미지 90 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#25a90635586b4283ae006ebf9fd615a2)
+![분석 이미지 90](/assets/images/downloader-dropper/090.png)
 
 \[PEview의 IMAGE\_RESOURCE\_DATA\_ENTRY에서 리소스 위치 확인\]
 
@@ -1749,7 +1749,7 @@ dropper.exe를 peviewer로 열어 확인한 후 .rsrc 섹션의 IMAGE\_RESOURCE\
 
 004018F0에서 SizeofResource를 이용하여 BIN 0x64(101)의 리소스 크기를 계산한다.
 
-[분석 이미지 91 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#eb1c4a70b43643758bc762594a62079f)
+![분석 이미지 91](/assets/images/downloader-dropper/091.png)
 
 \[SizeofResource 호출 전 스택 인자 확인\]
 
@@ -1757,7 +1757,7 @@ dropper.exe를 peviewer로 열어 확인한 후 .rsrc 섹션의 IMAGE\_RESOURCE\
 
 해당 함수를 실행하기 전에 스택에 push된 인자값들을 확인한다.
 
-[분석 이미지 92 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#129c2b46677b4a42bbbf8676b9d3889f)
+![분석 이미지 92](/assets/images/downloader-dropper/092.png)
 
 \[SizeofResource 반환값 0x10800 확인\]
 
@@ -1765,7 +1765,7 @@ dropper.exe를 peviewer로 열어 확인한 후 .rsrc 섹션의 IMAGE\_RESOURCE\
 
 레지스터 창에서 반환된 값을 eax에서 확인한다. 00010800은 bin 리소스의 크기이다. 10진수로 67584이며 이는 Bin 리소스가 67584byte라는것을 의미한다. 
 
-[분석 이미지 93 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#a26d4411529a46b9bf82b62be820e8b0)
+![분석 이미지 93](/assets/images/downloader-dropper/093.png)
 
 \[LoadResource 호출 지점 확인\]
 
@@ -1773,7 +1773,7 @@ dropper.exe를 peviewer로 열어 확인한 후 .rsrc 섹션의 IMAGE\_RESOURCE\
 
 0040190A 에서 LoadResource 함수를 통해 BIN 0x65(101)의 리소스를 메모리에 로드한다. 
 
-[분석 이미지 94 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#1e56e415b7aa4b4e962fb99f2f1c3f92)
+![분석 이미지 94](/assets/images/downloader-dropper/094.png)
 
 \[LoadResource 호출 전 스택 인자 확인\]
 
@@ -1781,7 +1781,7 @@ dropper.exe를 peviewer로 열어 확인한 후 .rsrc 섹션의 IMAGE\_RESOURCE\
 
 LoadResource의 인자값들이 스택에 push 되었는지 확인하고 함수를 실행한다 
 
-[분석 이미지 95 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#f605027bfee24d9b81260b125f8eba02)
+![분석 이미지 95](/assets/images/downloader-dropper/095.png)
 
 \[LoadResource 반환값 및 내부 PE의 MZ 시그니처 확인\]
 
@@ -1789,7 +1789,7 @@ LoadResource의 인자값들이 스택에 push 되었는지 확인하고 함수�
 
 레지스터 창에서 eax에 저장된 반환값을 확인한다. 004040A8은 BIN 0x64(101)의 주소이다. ASCII 코멘트를 보면 MZ 시그니쳐라는것을 확인할 수 있다.
 
-[분석 이미지 96 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#80c1edd2a38b49f1a0545a91e17ca77d)
+![분석 이미지 96](/assets/images/downloader-dropper/096.png)
 
 \[PEview에서 BIN 리소스의 데이터 위치 확인\]
 
@@ -1797,7 +1797,7 @@ LoadResource의 인자값들이 스택에 push 되었는지 확인하고 함수�
 
 PEviewer로 BIN의 VA를 확인한다.
 
-[분석 이미지 97 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#f71cec504f2e48f7875028f9b433c516)
+![분석 이미지 97](/assets/images/downloader-dropper/097.png)
 
 \[LockResource 호출 전 스택 인자 확인\]
 
@@ -1805,7 +1805,7 @@ PEviewer로 BIN의 VA를 확인한다.
 
 LockResource를 호출하여 리소스의 주소를 검색한다. 실행하기전 스택에 push된 인자를 확인한다.
 
-[분석 이미지 98 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#98bddbe8510a427eb3c76bbb720ea9ce)
+![분석 이미지 98](/assets/images/downloader-dropper/098.png)
 
 \[LockResource 반환 포인터 확인\]
 
@@ -1813,7 +1813,7 @@ LockResource를 호출하여 리소스의 주소를 검색한다. 실행하기�
 
 레지스터에서 eax를 확인하여 반환값을 확인한다. 004040A8은 BIN의 리소스 주소이다. 
 
-[분석 이미지 99 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#dd74cdeca56345858268cc51e58bba56)
+![분석 이미지 99](/assets/images/downloader-dropper/099.png)
 
 \[CreateFileW 호출 전 notepad.exe 생성 경로 인자 확인\]
 
@@ -1821,7 +1821,7 @@ LockResource를 호출하여 리소스의 주소를 검색한다. 실행하기�
 
 함수를 실행하기 이전에 스택들에 인자값들을 확인한다. 이 함수는 임시 경로에 notepad.exe를 실행할것이다.
 
-[분석 이미지 100 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#18d4bc1734104b7ba0781fe6e1ffcde6)
+![분석 이미지 100](/assets/images/downloader-dropper/100.png)
 
 \[임시 디렉터리에 생성된 notepad.exe의 초기 파일 상태 확인\]
 
@@ -1829,7 +1829,7 @@ LockResource를 호출하여 리소스의 주소를 검색한다. 실행하기�
 
 임시경로에 notepad.exe를 생성한것을 확인할 수 있다. 현재 크기는 0바이트이다.
 
-[분석 이미지 101 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#4050e67b89f14eb5b6cfd106811de38c)
+![분석 이미지 101](/assets/images/downloader-dropper/101.png)
 
 \[WriteFile 호출을 통한 리소스 데이터 기록 코드\]
 
@@ -1839,7 +1839,7 @@ LockResource를 호출하여 리소스의 주소를 검색한다. 실행하기�
 
 004019BD 주소에서 WriteFIle을 이용하여 004040A8에 로드되어 있는 리소스 내용을 temp 디렉토리에 생성된 notepad.exe 파일에 쓰기한다. 
 
-[분석 이미지 102 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#98ba780f257b4b4fa7de7899a5fb7e87)
+![분석 이미지 102](/assets/images/downloader-dropper/102.png)
 
 \[WriteFile 호출 후 파일 경로 문자열 확인\]
 
@@ -1847,7 +1847,7 @@ LockResource를 호출하여 리소스의 주소를 검색한다. 실행하기�
 
 0012F8E4에 경로 문자열이 들어간것을 확인한다.
 
-[분석 이미지 103 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#89623105185241e1a2eb0c1029830386)
+![분석 이미지 103](/assets/images/downloader-dropper/103.png)
 
 \[CloseHandle 호출을 통한 파일 핸들 종료\]
 
@@ -1855,7 +1855,7 @@ LockResource를 호출하여 리소스의 주소를 검색한다. 실행하기�
 
 004019CA에서 CloseHandle을 해제하면 notepad.exe 파일이 완성된다.
 
-[분석 이미지 104 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#7b90537552b548f29084eb6b25655a5a)
+![분석 이미지 104](/assets/images/downloader-dropper/104.png)
 
 \[리소스 기록 완료 후 notepad.exe 파일 크기 확인\]
 
@@ -1863,7 +1863,7 @@ LockResource를 호출하여 리소스의 주소를 검색한다. 실행하기�
 
 C:\\Document\\Locals\\temp 경로에 notepad.exe 파일에 쓰기가 완료되어 66.0kb가 된것을 확인한다
 
-[분석 이미지 105 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#5435b8a9818642e19a981be6d1b76ccc)
+![분석 이미지 105](/assets/images/downloader-dropper/105.png)
 
 \[CreateProcessW 호출 전 프로세스 생성 인자 확인\]
 
@@ -1871,7 +1871,7 @@ C:\\Document\\Locals\\temp 경로에 notepad.exe 파일에 쓰기가 완료되�
 
 완성된 notepad.exe를 00401A24 주소에서 Process를 생성해 실행한다. 실행하기전 CreateProcessW에서 스택에 push된 인자값들을 확인한다
 
-[분석 이미지 106 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#ecff13641cfe4dc9968f5648d61aba92)
+![분석 이미지 106](/assets/images/downloader-dropper/106.png)
 
 \[CreateProcessW 호출 후 notepad.exe 실행 결과\]
 
@@ -1879,7 +1879,7 @@ C:\\Document\\Locals\\temp 경로에 notepad.exe 파일에 쓰기가 완료되�
 
 최종적으로 notepad.exe가 실행된다. 
 
-[분석 이미지 107 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#8cbfdadf60b54eaf87988b4e18bd7c83)
+![분석 이미지 107](/assets/images/downloader-dropper/107.png)
 
 \[메시지 박스 분기 건너뛰기 및 함수 종료 흐름\]
 
@@ -1887,7 +1887,7 @@ C:\\Document\\Locals\\temp 경로에 notepad.exe 파일에 쓰기가 완료되�
 
 이후 MessageBox 관련 코드들은 실행하지 않고 JMP로 건너뛴다. 00401A68 주소에서 RETN을 실행하고 dropper 관련함수는 종료되고 WinMain함수로 복귀한다.
 
-[분석 이미지 108 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#de8b309c21064223abd6cb811234a3db)
+![분석 이미지 108](/assets/images/downloader-dropper/108.png)
 
 \[Dropper 내부 함수의 RETN 및 WinMain 복귀 흐름\]
 
@@ -1895,7 +1895,7 @@ C:\\Document\\Locals\\temp 경로에 notepad.exe 파일에 쓰기가 완료되�
 
 RETN이 실행되면 00401A80 주소로 복귀하고 XOR EAX,EAX를 실행하여 EAX값을 초기화한다. 00401A83 주소에서 RETN을 하게되면 WinMain함수는 종료하게 된다.
 
-[분석 이미지 109 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#3c5150c0aeb242e8877b7b24af0bb987)
+![분석 이미지 109](/assets/images/downloader-dropper/109.png)
 
 \[WinMain의 반환값 초기화 및 종료 코드\]
 
@@ -1903,7 +1903,7 @@ RETN이 실행되면 00401A80 주소로 복귀하고 XOR EAX,EAX를 실행하여
 
 최종 Drooper 코드 정리
 
-[분석 이미지 110 — Notion 원본에서 확인](https://app.notion.com/p/431aa16a5aa4817a9b5dd9342e201923#acdeed0383fd4c0c85d2df2d9ec113a2)
+![분석 이미지 110](/assets/images/downloader-dropper/110.png)
 
 <p />
 
