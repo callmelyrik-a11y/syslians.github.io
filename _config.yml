@@ -16,7 +16,12 @@ timezone:
 
 title: "CodeNote" # the main title
 
-tagline: "추상화 아래에서 실제로 어떤 일이 일어나는지에 관심이 많습니다. 커널, 네트워크, 클라우드, 그리고 LLM 시스템의 내부 구조를 탐구합니다." # it will display as the subtitle
+tagline: |-
+  추상화 뒤에 숨겨진 동작을 추적하고, 문제의 원인을 끝까지 파고듭니다.
+
+  System · Network · Cloud · Security
+
+  코드 한 줄부터 인프라 전체까지, 직접 실험하고 분석하며 기록합니다.
 
 description: >- # used by seo meta and the atom feed
   A minimal, responsive and feature-rich Jekyll theme for technical writing.
