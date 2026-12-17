@@ -392,7 +392,7 @@ downloader.exe 파일을 `strings`를이용하여 `downloader.exe` 내부에 존
 | 추출 문자열 | 분류 | 분석 내용 |
 | --- | --- | --- |
 | C:\\Program Files\\test.exe | 파일 경로 | 로컬 실행 파일의 절대 경로 |
-| [http://192.168.2.181/updater.exe](http://192.168.2.181/updater.exe) | URL | 사설 IP 주소를 사용하는 HTTP 리소스 경로 |
+| `http://192.168.2.181/updater.exe` | URL | 사설 IP 주소를 사용하는 HTTP 리소스 경로 |
 
 Strings를 이용한 문자열 분석에서는 `urlmon.dll`, `http://192.168.2.181/updater.exe`, `C:\Program Files\test.exe`가 확인되었다.
 
