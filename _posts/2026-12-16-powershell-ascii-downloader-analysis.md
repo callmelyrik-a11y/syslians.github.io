@@ -188,7 +188,7 @@ C:\\Users:AMIN\~1\\AppData\\Local\\Temp 디렉토리에 \<random\_number>.exe �
 
 | 명령 | 역할 | 분석 결과 |
 | --- | --- | --- |
-| `New-Object -ComObject WScript.Shell` | [WScript.Shell](http://WScript.Shell) COM 객체 생성 | 객체를 생성하지만 제공된 본문에서는 이후 사용되지 않음 |
+| `New-Object -ComObject WScript.Shell` | `WScript.Shell` COM 객체 생성 | 객체를 생성하지만 제공된 본문에서는 이후 사용되지 않음 |
 | `New-Object System.Net.WebClient` | .NET 웹 클라이언트 객체 생성 | HTTP 리소스 다운로드에 사용 |
 | `New-Object Random` | 난수 생성기 생성 | 임시 실행 파일 이름 생성에 사용 |
 | `Split(',')` | 쉼표 기준 URL 문자열 분리 | 여러 URL을 순회할 수 있는 형태지만, 제공된 값은 URL 하나임 |
