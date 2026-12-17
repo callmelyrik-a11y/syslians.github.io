@@ -9,10 +9,10 @@ from urllib.parse import urlparse
 import requests
 
 RAW_PREFIX = "https://raw.githubusercontent.com/"
-IMAGE = re.compile(r"!\\[[^\\]]*\\]\\(([^\\s)]+)(?:\\s+[^)]*)?\\)")
-HTML_IMAGE = re.compile(r'<img\\b[^>]*\\bsrc=["\\']([^"\\']+)["\\']', re.I)
-LINK_TAG = re.compile(r"<link\\b[^>]*>", re.I)
-ATTR = re.compile(r'([\\w-]+)=["\\']([^"\\']*)["\\']', re.I)
+IMAGE = re.compile(r"!\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)")
+HTML_IMAGE = re.compile(r"<img\b[^>]*\bsrc=['\"]([^'\"]+)['\"]", re.I)
+LINK_TAG = re.compile(r"<link\b[^>]*>", re.I)
+ATTR = re.compile(r"([\w-]+)=['\"]([^'\"]*)['\"]", re.I)
 
 def check_source(post):
     content = post.read_text(encoding="utf-8")
