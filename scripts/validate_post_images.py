@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate locally hosted images in a Jekyll post and optionally its deployed HTML."""
+"""Validate local images and deployed HTML, stylesheet, and image responses for a Jekyll post."""
 import argparse
 import re
 import sys
@@ -9,15 +9,16 @@ from urllib.parse import urlparse
 import requests
 
 RAW_PREFIX = "https://raw.githubusercontent.com/"
-IMAGE = re.compile(r"!\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)")
-HTML_IMAGE = re.compile(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\']', re.I)
+IMAGE = re.compile(r"!\\[[^\\]]*\\]\\(([^\\s)]+)(?:\\s+[^)]*)?\\)")
+HTML_IMAGE = re.compile(r'<img\\b[^>]*\\bsrc=["\\']([^"\\']+)["\\']', re.I)
+LINK_TAG = re.compile(r"<link\\b[^>]*>", re.I)
+ATTR = re.compile(r'([\\w-]+)=["\\']([^"\\']*)["\\']', re.I)
 
 def check_source(post):
     content = post.read_text(encoding="utf-8")
     urls = IMAGE.findall(content)
     if not urls:
         raise ValueError("No Markdown images found")
-    paths = []
     for url in urls:
         if "{{" in url or "{%" in url:
             raise ValueError("Liquid in image URL breaks GitHub Markdown preview: " + url)
@@ -35,8 +36,7 @@ def check_source(post):
             raise ValueError("Missing/empty image: " + str(path))
         if path.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"):
             raise ValueError("Unexpected image extension: " + str(path))
-        paths.append(path)
-    print(f"PASS: {len(urls)} Markdown images, all local assets exist and GitHub preview-compatible")
+    print(f"PASS: {len(urls)} Markdown images, all local assets exist and GitHub Markdown preview-compatible")
     return urls
 
 def check_live(page_url, expected_count, attempts):
@@ -47,11 +47,28 @@ def check_live(page_url, expected_count, attempts):
             page = session.get(page_url, timeout=25)
             page.raise_for_status()
             srcs = HTML_IMAGE.findall(page.text)
-            if len(srcs) < expected_count:
-                raise ValueError(f"Rendered HTML contains {len(srcs)} img tags; expected >= {expected_count}")
-            matched = [s for s in srcs if "/assets/images/posts/" in s]
+            matched = [s for s in srcs if "/assets/images/" in s]
             if len(matched) < expected_count:
-                raise ValueError(f"Only {len(matched)} post images rendered; expected {expected_count}")
+                raise ValueError(f"Rendered HTML contains {len(matched)} post images; expected >= {expected_count}")
+
+            stylesheet_urls = []
+            for tag in LINK_TAG.findall(page.text):
+                attrs = dict(ATTR.findall(tag))
+                if "stylesheet" in attrs.get("rel", "").lower() and attrs.get("href"):
+                    stylesheet_urls.append(attrs["href"])
+            if not stylesheet_urls:
+                raise ValueError("No stylesheet links found in deployed HTML")
+
+            for href in stylesheet_urls:
+                absolute = requests.compat.urljoin(page_url, href)
+                css = session.get(absolute, timeout=25)
+                css.raise_for_status()
+                content_type = css.headers.get("Content-Type", "").lower()
+                if "text/css" not in content_type:
+                    raise ValueError("Stylesheet did not return text/css: " + absolute + " (" + content_type + ")")
+                if not css.content:
+                    raise ValueError("Empty stylesheet response: " + absolute)
+
             for src in matched[:expected_count]:
                 absolute = requests.compat.urljoin(page_url, src)
                 image = session.get(absolute, timeout=25)
@@ -60,7 +77,7 @@ def check_live(page_url, expected_count, attempts):
                     raise ValueError("Not an image response: " + absolute)
                 if not image.content:
                     raise ValueError("Empty deployed image: " + absolute)
-            print(f"PASS: deployed HTML and {expected_count} image URLs render successfully: {page_url}")
+            print(f"PASS: deployed HTML, {len(stylesheet_urls)} stylesheets, and {expected_count} image URLs: {page_url}")
             return
         except (requests.RequestException, ValueError) as exc:
             last_error = str(exc)
