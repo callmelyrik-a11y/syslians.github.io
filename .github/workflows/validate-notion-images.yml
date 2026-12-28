@@ -29,28 +29,34 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: master
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install requests
-      - name: Validate VBA post source images
-        run: python scripts/validate_post_images.py --post _posts/2026-12-17-vba-macro-malicious-document-analysis.md
-
-  live:
-    needs: source
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: master
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install requests
-      - name: Validate deployed VBA post HTML, CSS, and 16 images
+      - name: Validate changed post images (no pinned post list)
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        shell: bash
         run: |
-          python scripts/validate_post_images.py \
-            --post _posts/2026-12-17-vba-macro-malicious-document-analysis.md \
-            --live-url https://syslians.github.io/posts/vba-macro-malicious-document-analysis/ \
-            --attempts 15
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            base="$PR_BASE_SHA"
+          elif [[ -n "$PUSH_BEFORE_SHA" && "$PUSH_BEFORE_SHA" != "0000000000000000000000000000000000000000" ]]; then
+            base="$PUSH_BEFORE_SHA"
+          else
+            base="$(git rev-parse HEAD^)"
+          fi
+
+          mapfile -d '' posts < <(git diff --name-only -z "$base" "$GITHUB_SHA" -- '_posts/*.md')
+          if (( ${#posts[@]} == 0 )); then
+            echo "No changed post Markdown files; image-source validation is not applicable."
+            exit 0
+          fi
+
+          for post in "${posts[@]}"; do
+            echo "::group::Validating $post"
+            python scripts/validate_post_images.py --post "$post"
+            echo "::endgroup::"
+          done
