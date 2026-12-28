@@ -108,7 +108,7 @@ Reflective DLL Injection은 DLL 파일 경로를 원격 프로세스에 전달�
 
 ![reflective-dll-injection-flow.png](/assets/images/posts/dll-injection-hijacking-lab01-01/reflective-dll-injection-flow-source.svg)
 
-\[Reflective DLL Injection 과정(출처 : [giac.org](http://giac.org/))\]
+\[Reflective DLL Injection 과정(출처 : [giac.org](https://www.giac.org/))\]
 
 핵심은 **PE 파일을 단순히 메모리에 읽어 놓는 것**과 **PE 이미지를 로더처럼 재배치·초기화해 실행하는 것**은 서로 다르다는 점이다. 
 
