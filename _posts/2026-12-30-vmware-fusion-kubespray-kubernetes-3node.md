@@ -882,9 +882,9 @@ API Server의 /livez가 200을 반환하더라도 Node Ready, CNI, CoreDNS, Pod 
 Kubernetes 설치는 하나의 명령으로 끝나는 작업이 아니다. 가상화 계층의 자원, 게스트 OS의 네트워크와 스토리지, Ansible의 원격 실행, etcd quorum, kubelet의 Static Pod 관리, CNI 초기화가 서로 연결돼 있다. 각 계층의 상태를 독립적으로 확인하고 실제 로그와 실행 결과를 근거로 다음 단계로 넘어가는 방식이 중요하다.
 
 
-## 16. 대표 실습 화면
+## 16. 구축 과정 이미지
 
-원본 Notion 이미지 101개를 검토해 계정·장치 식별정보가 포함된 화면과 오래된 설정 캡처를 제외했다. 안전성 검토를 통과한 이미지 83개는 저장소의 `assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/`에 보존했다. 아래에는 설치·자동화·클러스터 검증 흐름을 보여주는 대표 화면을 배치했다.
+원본 Notion 페이지의 이미지 참조 101개 중 공개 검토를 통과한 83개를 저장소의 로컬 이미지 파일로 이관해 배치했다. 개인정보나 시스템 식별정보가 포함되어 공개하지 않기로 한 18개 이미지는 제외했다.
 
 ### 16.1 VMware Fusion 및 Ubuntu 설치
 
@@ -892,41 +892,169 @@ Kubernetes 설치는 하나의 명령으로 끝나는 작업이 아니다. 가�
 
 ![VMware Fusion 설치 화면](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-009.png)
 
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 010](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-010.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 011](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-011.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 012](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-012.png)
+
 ![가상 머신 CPU 및 메모리 설정](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-013.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 014](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-014.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 016](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-016.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 017](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-017.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 018](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-018.png)
 
 ![Ubuntu Server 설치 단계](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-019.png)
 
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 021](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-021.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 022](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-022.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 023](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-023.png)
+
 ![Ubuntu 디스크 파티션 구성](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-024.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 026](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-026.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 028](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-028.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 029](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-029.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 030](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-030.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 031](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-031.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 032](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-032.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 033](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-033.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 034](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-034.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 035](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-035.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 036](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-036.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 037](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-037.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 038](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-038.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 039](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-039.png)
+
+![VMware Fusion 및 Ubuntu 설치 과정 캡처 040](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-040.png)
 
 ### 16.2 SSH 및 Kubespray 자동화
 
+![SSH·Ansible·Kubespray 구성 과정 캡처 041](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-041.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 042](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-042.png)
+
 ![SSH 기반 노드 연결 확인](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-043.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 044](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-044.png)
 
 ![Ansible ping으로 3개 노드 연결 확인](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-045.png)
 
-![Kubespray 버전 및 Kubernetes 네트워크 설정 확인](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-060.png)
+![SSH·Ansible·Kubespray 구성 과정 캡처 049](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-049.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 052](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-052.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 053](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-053.png)
 
 ![Cilium 및 Hubble 기능 활성화 설정](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-054.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 055](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-055.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 056](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-056.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 057](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-057.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 058](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-058.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 059](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-059.png)
+
+![Kubespray 버전 및 Kubernetes 네트워크 설정 확인](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-060.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 061](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-061.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 062](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-062.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 063](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-063.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 064](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-064.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 065](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-065.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 066](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-066.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 067](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-067.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 068](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-068.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 069](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-069.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 070](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-070.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 071](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-071.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 072](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-072.png)
+
+![SSH·Ansible·Kubespray 구성 과정 캡처 073](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-073.png)
 
 ### 16.3 디스크 복구 및 Kubernetes 상태 검증
 
 ![Ubuntu 서버 디스크 확장 및 부팅 정상화 절차](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-074.png)
 
+![Kubernetes 디스크 복구 및 노드 검증 화면 075](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-075.png)
+
+![Kubernetes 디스크 복구 및 노드 검증 화면 076](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-076.png)
+
+![Kubernetes 디스크 복구 및 노드 검증 화면 077](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-077.png)
+
 ![3개 Kubernetes 노드 Ready 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-078.png)
+
+![Kubernetes 디스크 복구 및 노드 검증 화면 079](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-079.png)
+
+![Kubernetes 디스크 복구 및 노드 검증 화면 080](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-080.png)
+
+![Kubernetes 디스크 복구 및 노드 검증 화면 081](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-081.png)
+
+![Kubernetes 디스크 복구 및 노드 검증 화면 082](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-082.png)
+
+![Kubernetes 디스크 복구 및 노드 검증 화면 083](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-083.png)
+
+![Kubernetes 디스크 복구 및 노드 검증 화면 085](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-085.png)
 
 ![Kubernetes 시스템 Pod 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-086.png)
 
-![Cilium 및 Hubble 구성요소 정상 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-091.png)
-
 ### 16.4 Cilium 네트워크 및 정책 검증
 
+![Cilium 네트워크 및 정책 검증 화면 087](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-087.png)
+
+![Cilium 네트워크 및 정책 검증 화면 088](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-088.png)
+
+![Cilium 네트워크 및 정책 검증 화면 089](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-089.png)
+
+![Cilium 네트워크 및 정책 검증 화면 090](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-090.png)
+
+![Cilium 및 Hubble 구성요소 정상 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-091.png)
+
 ![Hubble에서 관찰한 NetworkPolicy 트래픽 흐름](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-093.png)
+
+![Cilium 네트워크 및 정책 검증 화면 094](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-094.png)
+
+![Cilium 네트워크 및 정책 검증 화면 095](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-095.png)
 
 ![테스트 Pod 두 개의 Running 상태](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-096.png)
 
 ![net-test-1에서 net-test-2로 Pod 간 ping 성공](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-097.png)
 
 ![net-test-2에서 net-test-1로 Pod 간 ping 성공](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-098.png)
+
+![Cilium 네트워크 및 정책 검증 화면 099](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-099.png)
 
 ![Cluster DNS를 통한 Service 이름 해석](/assets/images/posts/2026-12-30-vmware-fusion-kubespray-kubernetes-3node/notion-100.png)
 
